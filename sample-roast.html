@@ -16,9 +16,9 @@ a{color:var(--acc)}img,video{display:block;max-width:100%}
 .top{background:var(--ink);color:var(--bg)}.top-in{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--lat);font-size:22px;color:var(--bg);text-decoration:none;letter-spacing:.06em}.logo img{width:28px;filter:invert(1)}
 .back{font-size:12px;color:#c9c7c1;text-decoration:none}
-.hero{position:relative;height:56vh;min-height:380px;background:url(link-hero.jpg) center/cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.6))}
-.hero-in{position:absolute;left:0;right:0;bottom:44px;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px;color:#fff}
+.hero{background:var(--ink);color:var(--bg)}
+.hero-in{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
+.hero-tx{padding:64px 0}.hero-ph{align-self:stretch;padding:40px 0}.hero-ph img{width:100%;height:100%;max-height:560px;object-fit:cover;object-position:center 40%}
 .eyebrow{font-family:var(--lat);font-style:italic;font-size:16px;opacity:.95}
 .hero h1{font-family:var(--jph);font-weight:500;font-size:clamp(26px,4.4vw,42px);line-height:1.5;margin:8px 0}
 .hero p{font-size:14px;opacity:.92}
@@ -36,6 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
 th,td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
 th{font-weight:500;font-size:12px;color:var(--sub);background:var(--bg2);border-bottom:1px solid var(--ink)}
 td.k{font-family:var(--mono);font-size:12.5px;color:var(--acc);white-space:nowrap}
+.app{background:#fff;border-left:2px solid var(--acc);padding:18px 22px;margin:0 0 22px;max-width:860px}.app b{font-family:var(--jph);font-weight:500;font-size:17px;display:block;margin-bottom:6px}.app p{font-size:14px;margin:0}.app strong{font-weight:500}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:8px 0 10px}
 .modes>div{background:#fff;border-top:2px solid var(--ink);padding:18px 20px}
 .modes .k{font-family:var(--lat);font-size:24px;color:var(--acc);margin-right:8px}.modes b{font-family:var(--jph);font-weight:500;font-size:18px}
@@ -75,12 +76,12 @@ textarea{min-height:110px;resize:vertical}
 .other{margin-top:28px;font-size:13px;color:var(--sub)}
 footer{background:var(--ink);color:#9aa0a4;text-align:center;font-size:12px;padding:32px 16px}
 @media(max-width:900px){.steps{grid-template-columns:repeat(3,1fr)}.flow{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){main{padding:52px 18px 72px}.steps{grid-template-columns:1fr 1fr}.modes,.deliv,.grid2,.g3,.flow{grid-template-columns:1fr}.spec.on{grid-template-columns:1fr}.form-wrap{padding:22px 16px}.sec-h{margin-top:64px}.sec-h .en{font-size:28px}th,td{padding:10px}}
+@media(max-width:640px){.hero-in{grid-template-columns:1fr;gap:0}.hero-ph{order:-1;padding:20px 0 0}.hero-ph img{max-height:none;aspect-ratio:4/5}.hero-tx{padding:28px 0 36px}main{padding:52px 18px 72px}.steps{grid-template-columns:1fr 1fr}.modes,.deliv,.grid2,.g3,.flow{grid-template-columns:1fr}.spec.on{grid-template-columns:1fr}.form-wrap{padding:22px 16px}.sec-h{margin-top:64px}.sec-h .en{font-size:28px}th,td{padding:10px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in"><a href="./" class="logo"><img src="minamo-logo-circle-v3.png" alt="">minamo</a><a href="./#roast" class="back">← トップページへ戻る</a></div></header>
-<section class="hero"><div class="hero-in"><div class="eyebrow">Sample Roast Service</div><h1>LINKサンプル焙煎サービス</h1><p>ロースター様限定｜焙煎した豆の現物と、プロファイルのデータをセットで</p></div></section>
+<section class="hero"><div class="hero-in"><div class="hero-tx"><div class="eyebrow">Sample Roast Service</div><h1>LINKサンプル焙煎サービス</h1><p>ロースター様限定｜焙煎した豆の現物と、プロファイルのデータをセットで</p></div><div class="hero-ph"><img src="sr-hero.jpg" alt="サンプルロースターNucleus LINKと焙煎した豆"></div></div></section>
 <main>
 <p class="lead">ご購入前に、minamoの生豆をサンプルロースター「Nucleus LINK」で焙煎してお届けします。焙煎した豆の現物と、焙煎プロファイルのデータをセットでお渡しします。サンプルロースターをお持ちでないロースター様、焙煎による変化を確かめてから仕入れたいロースター様向けのサービスです。</p>
 <div class="notice">
@@ -92,9 +93,11 @@ footer{background:var(--ink);color:#9aa0a4;text-align:center;font-size:12px;padd
 <div class="sec">
 <div class="sec-h"><span class="no">01</span><span class="en">Profile</span><h2>焙煎の指定方法</h2></div>
 <p>焙煎ごとに、次の2つからお選びいただけます。</p>
+<div class="app"><b>LINKアプリは、LINKをお持ちでなくても無料でダウンロードできます。</b>
+<p>専用アプリ「Link App」は、<a href="https://nucleuscoffeetools.com" target="_blank" rel="noopener">Nucleus Coffee Tools</a>の公式サイトやアプリストアから無料で入手でき、焙煎機の所有者でなくても使えます。<strong>Bの「お客様指定」では、ご自身でアプリを使い、表示された数値（プロファイル・パワーカーブ・Fan Priority・DTRなど）をそのままフォームにご入力いただく方法をおすすめしています。</strong>アプリへの入力に必要な生豆の密度（minamo測定値）は、お問い合わせいただければお知らせします。</p></div>
 <div class="modes">
 <div><span class="k">A</span><b>minamoおすすめ</b><p>minamoがカッピングを重ねて決めた、豆ごとの推奨条件（用途・Fan・DTR）で焙煎します。迷ったらこちらをお選びください。</p></div>
-<div><span class="k">B</span><b>お客様指定</b><p>LINKアプリの入力項目に沿って、用途（Roast mode）・Fan Priority・DTR（%）をご指定ください。</p></div>
+<div><span class="k">B</span><b>お客様指定</b><p>LINKアプリ（無料）で出した数値をご指定ください。用途・プロファイル・パワーカーブ・Fan Priority・DTR（%）を指定できます。</p></div>
 </div>
 <p><strong>minamoは、条件をLINKのアプリに入力するだけです。</strong>プロファイルの選定や調整はアプリの計算どおりに行い、minamo側で手を加えることはありません。同じ条件なら、どなたが依頼しても同じ焙煎になります。</p>
 
@@ -202,8 +205,11 @@ footer{background:var(--ink);color:#9aa0a4;text-align:center;font-size:12px;padd
 <div class="mode"><label><input type="radio" data-k="焙煎の指定" value="minamoおすすめ" checked>A　minamoおすすめ</label><label><input type="radio" data-k="焙煎の指定" value="お客様指定">B　お客様指定</label></div>
 <div class="g3 spec">
 <div><label>用途（Roast mode）</label><select data-k="用途"><option>Filter</option><option>Espresso</option><option>Omni</option><option>Cupping</option><option>Arabic</option></select></div>
+<div><label>プロファイル（Profile Pack）</label><input type="text" data-k="プロファイル" placeholder="例：Filter E"></div>
+<div><label>パワーカーブ（Power Curve）</label><input type="text" data-k="パワーカーブ" placeholder="例：206.5"></div>
 <div><label>Fan Priority</label><select data-k="Fan" class="fanSel"><option value="Fan D（Default）">Fan D（Default）</option><option value="Fan A（Acidity, Clarity）">Fan A（Acidity, Clarity）</option><option value="Fan B（Balance, Harmony）">Fan B（Balance, Harmony）</option><option value="Fan C（Fuller, Sweeter）">Fan C（Fuller, Sweeter）</option></select></div>
-<div><label>DTR（%）</label><input type="number" data-k="DTR" min="5" max="30" step="0.5" placeholder="例：14"></div>
+<div><label>DTR（%）</label><input type="number" data-k="DTR" min="5" max="30" step="0.5" placeholder="例：12"></div>
+<div><label>アプリの推奨DTR範囲（任意）</label><input type="text" data-k="推奨DTR範囲" placeholder="例：10.0〜12.0%"></div>
 </div>
 <p class="hint"></p></div></template>
 <script src="https://web3forms.com/client/script.js" async defer></script>
@@ -218,7 +224,7 @@ footer{background:var(--ink);color:#9aa0a4;text-align:center;font-size:12px;padd
     l.onchange=function(){p.value=l.value?(PROC[l.value]||'ロットに応じてminamoが選択'):'';};
     function upd(){var c=r.querySelector('input[type=radio]:checked'),on=c&&c.value==='お客様指定';sp.classList.toggle('on',on);
       sp.querySelectorAll('select,input').forEach(function(x){x.disabled=!on;});
-      h.textContent=on?('Fan Priority：'+FAN[f.value]):'minamoがカッピングで決めた推奨条件で焙煎します。条件はお見積りと一緒にお知らせします。';}
+      h.textContent=on?('LINKアプリ（無料）で出た数値の入力をおすすめします。空欄の項目は、アプリの推奨値で焙煎します。Fan Priority：'+FAN[f.value]):'minamoがカッピングで決めた推奨条件で焙煎します。条件はお見積りと一緒にお知らせします。';}
     r.querySelectorAll('input[type=radio]').forEach(function(x){x.onchange=upd;});f.onchange=upd;upd();}
   function addRow(){var n=T.content.cloneNode(true);box.appendChild(n);var r=box.lastElementChild;r.querySelector('.rm').onclick=function(){r.remove();renum();};renum();wire(r);}
   add.onclick=addRow;addRow();
