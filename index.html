@@ -442,6 +442,15 @@ h1,h2,h3,h4{font-family:var(--jph);font-weight:500}
 .band h2.nw{font-size:clamp(30px,4.2vw,54px)}
 @media(max-width:820px){.bhero h1{font-size:min(27px,6.2vw)}.band h2.nw{font-size:min(40px,10vw)}}
 @media(max-width:820px){body.menu-open{overflow:hidden}#nav.open .nav-links{display:flex!important;position:absolute!important;inset:auto!important;top:100%!important;left:0!important;right:0!important;background:var(--bg)!important;justify-content:flex-start!important;align-items:stretch!important;padding:8px 20px 20px!important}#nav.open .nav-links li{max-width:none;border-bottom:1px solid var(--line)!important}#nav.open .nav-links a{text-align:left;color:var(--ink)!important;font-size:15px}}
+
+#nav .nav-links .nn,#nav .nav-links .nj{display:none}
+#nav .nav-links .ne{font-family:var(--lat);font-size:14px;letter-spacing:.06em}
+@media(max-width:820px){
+ #nav.open .nav-links a{display:grid!important;grid-template-columns:34px auto 1fr;align-items:baseline;gap:12px;padding:14px 0!important}
+ #nav .nav-links .nn{display:inline;font-family:var(--mono);font-size:11px;color:var(--acc)}
+ #nav .nav-links .ne{font-size:20px;color:var(--ink)}
+ #nav .nav-links .nj{display:inline;font-size:12px;color:var(--sub)}
+}
 </style>
 </head>
 <body>
@@ -451,13 +460,14 @@ h1,h2,h3,h4{font-family:var(--jph);font-weight:500}
     <a href="#" class="nav-logo"><img src="minamo-logo-circle-v3.png" alt="" class="nav-mark">minamo</a>
     <button type="button" class="nav-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#origin">農園</a></li>
-      <li><a href="#lineup">ラインナップ</a></li>
-      <li><a href="#services">サービス</a></li>
-      <li><a href="#news">お知らせ</a></li>
-      <li><a href="#about">minamoについて</a></li>
-      <li><a href="#faq">よくある質問</a></li>
-      <li><a href="#contact">お問い合わせ</a></li>
+      <li><a href="#origin"><span class="nn">01</span><span class="ne">Our Origins</span><span class="nj">パートナー農園</span></a></li>
+      <li><a href="#lineup"><span class="nn">02</span><span class="ne">Green Coffee</span><span class="nj">ラインナップ</span></a></li>
+      <li><a href="#services"><span class="nn">03</span><span class="ne">Services</span><span class="nj">サービス</span></a></li>
+      <li><a href="#trust"><span class="nn">04</span><span class="ne">Trust</span><span class="nj">実績と取り組み</span></a></li>
+      <li><a href="#news"><span class="nn">05</span><span class="ne">News</span><span class="nj">お知らせ</span></a></li>
+      <li><a href="#about"><span class="nn">06</span><span class="ne">About</span><span class="nj">minamoについて</span></a></li>
+      <li><a href="#faq"><span class="nn">07</span><span class="ne">FAQ</span><span class="nj">よくある質問</span></a></li>
+      <li><a href="#contact"><span class="nn">08</span><span class="ne">Contact</span><span class="nj">お問い合わせ</span></a></li>
     </ul>
   </div>
 </nav>
@@ -1135,7 +1145,7 @@ h1,h2,h3,h4{font-family:var(--jph);font-weight:500}
   </div>
 </section>
 
-<section class="bsec trust-sec">
+<section class="bsec trust-sec" id="trust">
   <div class="sec-h"><span class="no">04</span><span class="en">Trust</span><span class="jp">実績と取り組み</span></div>
   <div class="trust"><div class="trust-ph"><img src="coe-2026.jpg" alt="Cup of Excellence Thailand 2026 授賞式" loading="lazy"></div><dl>
   <dt>AGENT</dt><dd>Yosniyom Coffee Farm・Lica Coffee Estate 日本総代理店</dd>
