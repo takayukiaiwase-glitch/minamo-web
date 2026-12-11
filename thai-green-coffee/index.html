@@ -85,6 +85,8 @@ td.k{font-family:var(--mono);font-size:12.5px;color:var(--acc);white-space:nowra
 footer{background:var(--ink);color:#9aa0a4;text-align:center;font-size:12px;padding:32px 16px;margin-top:64px}footer a{color:#e8e5de}
 @media(max-width:900px){.wrap{grid-template-columns:1fr;gap:28px;padding-top:40px}.toc{position:static}.top nav{display:none}}
 @media(max-width:640px){.stats,.cards,.cards.c3{grid-template-columns:1fr}h2{font-size:22px}.sh{margin-top:56px}.cta{padding:28px 20px}th,td{padding:10px}article p{font-size:14.5px}}
+#minamo .ymp{margin:48px 0;padding:40px 24px 32px;scroll-margin-top:80px}
+@media(min-width:721px){#minamo .ymp__flow{grid-template-columns:repeat(4,1fr)!important;row-gap:30px}#minamo .ymp__step::after{display:none!important}#minamo .ymp__desc{min-height:0!important}#minamo .ymp__name{min-height:44px}}
 </style>
 </head>
 <body>
@@ -224,16 +226,338 @@ footer{background:var(--ink);color:#9aa0a4;text-align:center;font-size:12px;padd
 <div class="card"><img src="/yos-portrait.jpg" alt="Yosniyom Coffee Farm 農園主 Yos氏" loading="lazy" style="object-position:center 12%"><div><span class="k">CHIANG MAI ／ ALT 1,300–1,350m</span><b>Yosniyom Coffee Farm</b><p>チェンマイ県メーデートノイ村。Typica・Catimor、手摘みの完熟チェリーのみ。COE Thailand <a href="https://farmdirectory.cupofexcellence.org/listing/4-yosniyom-coffee-thailand-2024/" target="_blank" rel="noopener">2024年4位</a>・<a href="https://farmdirectory.cupofexcellence.org/listing/8-yosniyom-coffee-farm-thailand-2025/" target="_blank" rel="noopener">2025年8位</a>入賞、<a href="https://farmdirectory.cupofexcellence.org/listing/nw-yosniyom-coffee-farm-thailand-2026/" target="_blank" rel="noopener">2026年National Winner</a>選出。</p></div></div>
 <div class="card"><img src="/lica-producer.jpg" alt="Lica Coffee Estateの生産者" loading="lazy"><div><span class="k">CHIANG MAI ／ ALT 1,100–1,250m</span><b>Lica Coffee Estate</b><p><a href="https://allianceforcoffeeexcellence.org/thailand-2026/" target="_blank" rel="noopener">COE Thailand 2026 22位入賞（87.19点）</a>。森の木陰で育つコーヒーと、果物との共発酵に取り組む農園です。2027年クロップより取扱開始。</p></div></div>
 </div>
+<style>
+/* ===== Yosniyom 品質管理プロセス図（scoped: .ymp） ===== */
+.ymp{
+  --ymp-ink:#123049;
+  --ymp-inkSoft:#3C5A70;
+  --ymp-teal:#2E6E75;
+  --ymp-cream:#FBF8F2;
+  --ymp-sand:#EFE8DA;
+  --ymp-sandDeep:#E2D8C4;
+  --ymp-gold:#B0813F;
+  --ymp-line:#D6CCB8;
+  box-sizing:border-box;
+  max-width:1340px;
+  margin:0 auto;
+  padding:46px 40px 38px;
+  background:var(--ymp-cream);
+  border-radius:4px;
+  color:var(--ymp-ink);
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.ymp *,.ymp *::before,.ymp *::after{box-sizing:border-box}
+
+.ymp__head{text-align:center;margin-bottom:8px}
+.ymp__eyebrow{
+  font-size:11px;letter-spacing:.32em;color:var(--ymp-teal);
+  font-weight:500;margin:0 0 12px;text-transform:uppercase;
+}
+.ymp h3#ymp-title{
+  font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  font-size:clamp(20px,2.4vw,31px);font-weight:600;letter-spacing:.045em;
+  color:var(--ymp-ink);margin:0;line-height:1.4;
+}
+.ymp__lede{
+  margin:13px auto 0;max-width:900px;
+  font-size:clamp(13px,1.1vw,14.5px);line-height:1.9;
+  color:var(--ymp-inkSoft);letter-spacing:.03em;
+}
+.ymp__lede b{color:var(--ymp-gold);font-weight:700}
+.ymp__head::after{
+  content:"";display:block;margin:26px auto 0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--ymp-line) 12%,var(--ymp-line) 88%,transparent);
+}
+
+/* ---- flow ---- */
+.ymp__flow{
+  list-style:none;margin:30px 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(8,1fr);
+}
+.ymp__step{position:relative;padding:0 10px;text-align:center}
+.ymp__step:not(:last-child)::after{
+  content:"";position:absolute;right:-5px;top:126px;
+  width:10px;height:10px;
+  border-top:1.4px solid var(--ymp-sandDeep);
+  border-right:1.4px solid var(--ymp-sandDeep);
+  transform:rotate(45deg);
+}
+.ymp__tag{
+  height:20px;margin:0 0 6px;font-size:10.5px;font-weight:700;
+  letter-spacing:.09em;color:#3A6A4E;
+}
+.ymp__tag span{
+  border:1px solid #BFD3C4;background:#EDF4EE;
+  padding:2.5px 7px;border-radius:2px;
+}
+.ymp__name{
+  font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  font-size:15.5px;font-weight:600;line-height:1.45;
+  letter-spacing:.02em;min-height:48px;margin:0;color:var(--ymp-ink);
+}
+.ymp__br{display:inline}
+.ymp__sub{
+  display:block;font-family:"Noto Sans JP",sans-serif;
+  font-size:9.8px;font-weight:400;color:var(--ymp-inkSoft);
+  letter-spacing:-.01em;margin-top:4px;white-space:nowrap;
+}
+.ymp__icon{
+  width:78px;height:78px;margin:12px auto 14px;
+  border-radius:50%;background:var(--ymp-sand);
+  display:flex;align-items:center;justify-content:center;
+}
+.ymp__icon svg{width:44px;height:44px}
+.ymp__desc{
+  margin:0;font-size:11.5px;line-height:1.9;color:var(--ymp-inkSoft);
+  text-align:left;word-break:normal;line-break:strict;
+  overflow-wrap:break-word;min-height:118px;
+}
+.ymp__step--start .ymp__name{position:relative}
+.ymp__step--start .ymp__name::before{
+  content:"1";display:inline-flex;align-items:center;justify-content:center;
+  width:19px;height:19px;border-radius:50%;
+  background:var(--ymp-ink);color:#fff;font-size:11px;font-weight:700;
+  font-family:"Noto Sans JP",sans-serif;margin-right:5px;vertical-align:2px;
+}
+.ymp__step--pass .ymp__icon{background:#F5F1E8;border:1px dashed var(--ymp-sandDeep)}
+.ymp__step--pass .ymp__name{color:var(--ymp-inkSoft);font-weight:500}
+
+/* ---- hygiene ---- */
+.ymp__hygiene{
+  margin-top:34px;border:1px solid var(--ymp-line);border-radius:3px;
+  background:#FFFDF9;display:grid;
+  grid-template-columns:210px 1fr 1fr;gap:34px;
+  align-items:start;padding:24px 30px;
+}
+.ymp__hyTitle{
+  display:flex;align-items:center;gap:11px;margin:0;padding-top:2px;
+  font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  font-size:16px;font-weight:600;color:var(--ymp-ink);letter-spacing:.04em;
+}
+.ymp__badge{
+  width:34px;height:34px;border-radius:50%;background:var(--ymp-ink);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.ymp__badge svg{width:18px;height:18px}
+.ymp__hyItem{display:flex;gap:11px}
+.ymp__ic{flex:none;margin-top:1px}
+.ymp__ic svg{width:24px;height:28px}
+.ymp__hyItem h4{
+  margin:0 0 6px;font-size:13.5px;font-weight:700;
+  color:var(--ymp-teal);letter-spacing:.03em;
+}
+.ymp__hyItem p{margin:0;font-size:11.5px;line-height:1.9;color:var(--ymp-inkSoft)}
+
+/* ---- foot ---- */
+.ymp__foot{
+  margin:26px 0 0;display:flex;align-items:center;justify-content:center;
+  gap:16px;font-size:12.5px;color:var(--ymp-inkSoft);letter-spacing:.04em;
+  text-align:center;
+}
+.ymp__foot b{color:var(--ymp-gold);font-weight:700;font-size:14px}
+.ymp__bar{flex:1;height:1px;background:var(--ymp-line);max-width:150px}
+
+/* ---- responsive ---- */
+@media (max-width:1100px){
+  .ymp{padding:36px 24px 30px}
+  .ymp__flow{grid-template-columns:repeat(4,1fr);row-gap:26px}
+  .ymp__step:not(:last-child)::after{display:none}
+  .ymp__step:nth-child(4n)::after{display:none}
+  .ymp__desc{min-height:0}
+  .ymp__name{min-height:44px}
+}
+@media (max-width:720px){
+  .ymp{padding:30px 18px 26px;border-radius:0}
+  .ymp__flow{grid-template-columns:1fr;row-gap:0}
+  .ymp__step{
+    display:grid;grid-template-columns:64px 1fr;
+    column-gap:16px;align-items:start;text-align:left;
+    padding:18px 0;border-bottom:1px solid #EDE6D8;
+  }
+  .ymp__step:last-child{border-bottom:none}
+  .ymp__tag{grid-column:2;height:auto;margin-bottom:4px}
+  .ymp__tag:empty,.ymp__tag[aria-hidden]{margin-bottom:0}
+  .ymp__name{grid-column:2;min-height:0;font-size:15px}
+  .ymp__sub{white-space:normal}
+  .ymp__br{display:none}
+  .ymp__icon{grid-row:1 / span 4;grid-column:1;width:56px;height:56px;margin:2px 0 0}
+  .ymp__icon svg{width:32px;height:32px}
+  .ymp__desc{grid-column:2;margin-top:7px;font-size:12.5px}
+  .ymp__hygiene{grid-template-columns:1fr;gap:20px;padding:22px 20px}
+  .ymp__foot{display:block;font-size:12px;line-height:1.9;padding:0 4px}
+  .ymp__bar{display:none}
+}
+</style>
+<section aria-labelledby="ymp-title" class="ymp" id="quality">
+<header class="ymp__head">
+<p class="ymp__eyebrow">Quality Control — Chiang Mai, Thailand</p>
+<h3 id="ymp-title">Yosniyom Coffee Farm（ヨスニヨム農園） の品質管理プロセス</h3>
+<p class="ymp__lede">
+      コーヒーチェリーの受入れから5kg真空パックまで、<b>4回の選別</b>と徹底した衛生管理により、
+      欠点豆の少ないクリーンな生豆と、バッチごとに安定した高品質を実現しています。
+    </p>
+</header>
+<ol class="ymp__flow">
+<li class="ymp__step ymp__step--start">
+<p aria-hidden="true" class="ymp__tag"> </p>
+<h4 class="ymp__name">チェリー<br class="ymp__br"/>受入れ</h4>
+<span aria-hidden="true" class="ymp__icon">
+<svg fill="none" role="presentation" viewbox="0 0 42 42">
+<path d="M7 18h28l-3 15a2 2 0 0 1-2 1.6H12A2 2 0 0 1 10 33L7 18z" fill="#F3E8D8" stroke="#8A6A45" stroke-width="1.5"></path>
+<circle cx="15" cy="14" fill="#C0453C" r="4.6"></circle><circle cx="24" cy="12.5" fill="#A8332C" r="4.6"></circle>
+<circle cx="30" cy="15.5" fill="#C0453C" r="4"></circle>
+<path d="M15 9.4v-3M24 7.9v-3" stroke="#3A6A4E" stroke-linecap="round" stroke-width="1.4"></path>
+</svg>
+</span>
+<p class="ymp__desc">標高1,300〜1,350mの圃場で手摘みされた完熟チェリーが、プロセスセンターに届きます。</p>
+</li>
+<li class="ymp__step">
+<p class="ymp__tag"><span>選別 ①</span></p>
+<h4 class="ymp__name">洗浄・比重選別</h4>
+<span aria-hidden="true" class="ymp__icon">
+<svg fill="none" role="presentation" viewbox="0 0 44 44">
+<path d="M9 13h26v18a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V13z" fill="#E4F0F2" stroke="#2E6E75" stroke-width="1.5"></path>
+<path d="M9 20c3.5 2 5-2 9 0s5 2 9 0 5-2 8 0" fill="none" stroke="#2E6E75" stroke-width="1.3"></path>
+<circle cx="16" cy="17" fill="#D8C6A8" r="2.6"></circle><circle cx="28" cy="17.5" fill="#D8C6A8" r="2.4"></circle>
+<circle cx="17" cy="28" fill="#A8332C" r="2.8"></circle><circle cx="25" cy="30" fill="#A8332C" r="2.8"></circle>
+<circle cx="31" cy="26" fill="#C0453C" r="2.4"></circle>
+</svg>
+</span>
+<p class="ymp__desc">農園がオーダーメイドで製作した洗浄機で洗浄。乾燥・軽量のチェリー（浮いたもの）を除去し、実の詰まったチェリーだけを選別します。</p>
+</li>
+<li class="ymp__step ymp__step--pass">
+<p aria-hidden="true" class="ymp__tag"> </p>
+<h4 class="ymp__name">再洗浄<span class="ymp__sub">（洗浄工程）</span></h4>
+<span aria-hidden="true" class="ymp__icon">
+<svg fill="none" role="presentation" viewbox="0 0 34 42">
+<path d="M17 6c6 8 10 12.5 10 18a10 10 0 0 1-20 0c0-5.5 4-10 10-18z" fill="#EAF3F4" stroke="#7FA8AD" stroke-width="1.5"></path>
+</svg>
+</span>
+<p class="ymp__desc">選別された高品質なチェリーを、濾過した清浄な水で再度洗浄します。</p>
+</li>
+<li class="ymp__step">
+<p class="ymp__tag"><span>選別 ②</span></p>
+<h4 class="ymp__name">発酵前<br class="ymp__br"/>ハンドピック</h4>
+<span aria-hidden="true" class="ymp__icon">
+<svg fill="none" role="presentation" viewbox="0 0 44 44">
+<circle cx="12" cy="30" fill="#A8332C" r="3.4"></circle><circle cx="21" cy="32" fill="#C0453C" r="3.4"></circle>
+<circle cx="30" cy="30" fill="#7C9A5C" r="3.4"></circle>
+<path d="M20 8v9M20 17c-3 0-5 2-5 4.5" stroke="#8A6A45" stroke-linecap="round" stroke-width="1.5"></path>
+<path d="M15 21.5c0-2.4 2-4 4.6-4h4.8c2.2 0 3.6 1.4 3.6 3.2 0 1.7-1.3 3-3.2 3h-4" fill="#F5EADB" stroke="#8A6A45" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</span>
+<p class="ymp__desc">目視で一粒ずつ確認し、未熟なチェリーを取り除きます。</p>
+</li>
+<li class="ymp__step ymp__step--pass">
+<p aria-hidden="true" class="ymp__tag"> </p>
+<h4 class="ymp__name">発酵<span class="ymp__sub">各プロセスへ</span></h4>
+<span aria-hidden="true" class="ymp__icon">
+<svg fill="none" role="presentation" viewbox="0 0 42 42">
+<rect fill="#EEF1F3" height="28" rx="4" stroke="#6E7F8C" stroke-width="1.5" width="20" x="11" y="7"></rect>
+<circle cx="21" cy="19" fill="#fff" r="5.4" stroke="#6E7F8C" stroke-width="1.3"></circle>
+<path d="M21 15.6V19l2.4 1.6" stroke="#123049" stroke-linecap="round" stroke-width="1.3"></path>
+<path d="M14 30h14" stroke="#6E7F8C" stroke-linecap="round" stroke-width="1.3"></path>
+</svg>
+</span>
+<p class="ymp__desc">Wash／Carbonic Maceration／Natural Chaptalization など、各プロセスに応じた発酵を精密な環境管理のもとで行います。</p>
+</li>
+<li class="ymp__step">
+<p class="ymp__tag"><span>選別 ③</span></p>
+<h4 class="ymp__name">発酵後<br class="ymp__br"/>ハンドピック</h4>
+<span aria-hidden="true" class="ymp__icon">
+<svg fill="none" role="presentation" viewbox="0 0 44 44">
+<circle cx="12" cy="31" fill="#8B3F2E" r="3.4"></circle><circle cx="21" cy="33" fill="#7C9A5C" r="3.4"></circle>
+<circle cx="30" cy="31" fill="#8B3F2E" r="3.4"></circle>
+<path d="M22 8v9M22 17c-3 0-5 2-5 4.5" stroke="#8A6A45" stroke-linecap="round" stroke-width="1.5"></path>
+<path d="M17 21.5c0-2.4 2-4 4.6-4h4.8c2.2 0 3.6 1.4 3.6 3.2 0 1.7-1.3 3-3.2 3h-4" fill="#F5EADB" stroke="#8A6A45" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</span>
+<p class="ymp__desc">発酵後、再度また欠点や未熟なチェリーを取り除きます。</p>
+</li>
+<li class="ymp__step ymp__step--pass">
+<p aria-hidden="true" class="ymp__tag"> </p>
+<h4 class="ymp__name">乾燥<span class="ymp__sub">天日・日陰で管理</span></h4>
+<span aria-hidden="true" class="ymp__icon">
+<svg fill="none" role="presentation" viewbox="0 0 44 44">
+<circle cx="31" cy="12" fill="#E0B457" r="5"></circle>
+<path d="M31 4v2.5M31 17.5V20M23 12h2.5M36.5 12H39M25.4 6.4l1.8 1.8M34.8 15.8l1.8 1.8M36.6 6.4l-1.8 1.8M27.2 15.8l-1.8 1.8" stroke="#E0B457" stroke-linecap="round" stroke-width="1.3"></path>
+<path d="M7 27h28v3H7z" fill="#EADFC9" stroke="#8A6A45" stroke-width="1.3"></path>
+<path d="M10 30v6M32 30v6" stroke="#8A6A45" stroke-linecap="round" stroke-width="1.3"></path>
+<circle cx="13" cy="25" fill="#8B3F2E" r="2.1"></circle><circle cx="20" cy="25" fill="#A8332C" r="2.1"></circle><circle cx="27" cy="25" fill="#8B3F2E" r="2.1"></circle>
+</svg>
+</span>
+<p class="ymp__desc">天日と日陰を使い分け、温度・水分を細かくコントロールしながら乾燥させます。乾燥後は約30日間寝かせ（エイジング）、豆の水分を均一に落ち着かせてから脱殻します。</p>
+</li>
+<li class="ymp__step">
+<p class="ymp__tag"><span>選別 ④</span></p>
+<h4 class="ymp__name">最終選別<span class="ymp__sub">比重・色彩選別＋ハンドピック</span></h4>
+<span aria-hidden="true" class="ymp__icon">
+<svg fill="none" role="presentation" viewbox="0 0 44 44">
+<path d="M8 15h16v14a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V15z" fill="#F7F1E4" stroke="#8A6A45" stroke-width="1.4"></path>
+<path d="M8 20h16M8 25h16M13 15v17M18.5 15v17" stroke="#CBB894" stroke-width="1"></path>
+<ellipse cx="31.5" cy="21" fill="#8FA86A" rx="4.2" ry="5.6" stroke="#5F7742" stroke-width="1.2"></ellipse>
+<path d="M31.5 15.8v10.4" stroke="#5F7742" stroke-width="1.1"></path>
+<ellipse cx="33" cy="31" fill="#A8BC85" rx="3.6" ry="4.8" stroke="#5F7742" stroke-width="1.2"></ellipse>
+<path d="M33 26.6v8.8" stroke="#5F7742" stroke-width="1.1"></path>
+</svg>
+</span>
+<p class="ymp__desc">スクリーニングでサイズを揃え、比重選別機と色彩選別機で欠点豆を除去。最後にハンドピックで仕上げます。選別を終えた生豆は5kgずつ真空パックされます。</p>
+</li>
+</ol>
+<div class="ymp__hygiene">
+<p class="ymp__hyTitle">
+<span aria-hidden="true" class="ymp__badge">
+<svg fill="none" role="presentation" viewbox="0 0 18 18">
+<path d="M9 1.5l1.7 4.3L15 7.5l-4.3 1.7L9 13.5l-1.7-4.3L3 7.5l4.3-1.7L9 1.5z" fill="#fff"></path>
+<path d="M14.4 12l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="#fff" opacity=".75"></path>
+</svg>
+</span>
+      徹底した衛生管理
+    </p>
+<div class="ymp__hyItem">
+<span aria-hidden="true" class="ymp__ic">
+<svg fill="none" role="presentation" viewbox="0 0 24 28">
+<path d="M12 3c4.5 6 7.5 9.5 7.5 13.5a7.5 7.5 0 0 1-15 0C4.5 12.5 7.5 9 12 3z" fill="#E4F0F2" stroke="#2E6E75" stroke-width="1.4"></path>
+<path d="M7 15h10M8 19h8" stroke="#2E6E75" stroke-linecap="round" stroke-width="1.1"></path>
+</svg>
+</span>
+<div>
+<h4>3段階の水濾過システム</h4>
+<p>全工程で使用する水は、3段階の濾過によって水質を一定に保ちます。pHとミネラル含有量まで管理し、水中の不要な微生物や不純物を取り除くことで、チェリーの繊細な果皮を守り、バッチごとに安定した高品質を実現します。</p>
+</div>
+</div>
+<div class="ymp__hyItem">
+<span aria-hidden="true" class="ymp__ic">
+<svg fill="none" role="presentation" viewbox="0 0 24 28">
+<path d="M8 9h8a3 3 0 0 1 3 3v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V12a3 3 0 0 1 3-3z" fill="#E4F0F2" stroke="#2E6E75" stroke-width="1.4"></path>
+<path d="M9.5 9V5.5h5V9" stroke="#2E6E75" stroke-width="1.3"></path>
+<path d="M14.5 5.5h5M19.5 5.5v3" stroke="#2E6E75" stroke-linecap="round" stroke-width="1.2"></path>
+<path d="M8.5 15h7" stroke="#2E6E75" stroke-linecap="round" stroke-width="1.1"></path>
+</svg>
+</span>
+<div>
+<h4>使用ごとの洗浄・滅菌</h4>
+<p>すべての道具・機材・発酵タンクは、使用のたびに徹底的に洗浄・滅菌。意図しない汚染を防ぎ、狙い通りの発酵を実現するための清潔な環境を維持します。</p>
+</div>
+</div>
+</div>
+<p class="ymp__foot">
+<span aria-hidden="true" class="ymp__bar"></span>
+    生豆になるまでに <b>4回の選別</b> を実施。工程ごとに基準を変え、欠点を確実に取り除いています。
+    <span aria-hidden="true" class="ymp__bar"></span>
+</p>
+</section>
 <div class="tw"><table>
-<tr><td class="k">最小ロット</td><td>各プロセス5kg（真空パック1袋）から</td></tr>
+<tr><td class="k">最小ロット</td><td>各プロセス5kg（真空パック1袋）から。農園で密封した袋を開けずにお届けするためです</td></tr>
 <tr><td class="k">価格</td><td>1kgあたり3,500円〜（税抜）。プロセス別の価格表はお問い合わせください</td></tr>
 <tr><td class="k">梱包</td><td>5kg真空パック（農園で真空パックされた状態のまま輸入）。カートンは5kg×4袋（20kg）</td></tr>
-<tr><td class="k">発送</td><td>横浜からヤマト運輸で発送（送料はご購入者様負担）</td></tr>
-<tr><td class="k">サンプル</td><td>生豆サンプル（有料）。<a href="/sample-roast.html">LINKサンプル焙煎サービス</a>もあります</td></tr>
+<tr><td class="k">発送</td><td>横浜から発送（送料はご購入者様負担。国内輸送会社の法人価格を適用）</td></tr>
+<tr><td class="k">サンプル</td><td>生豆サンプルは、焙煎機のバッチ量に合わせてご希望の量を小分けしてお届けします（卸売と同じg単価）。焙煎豆サンプル（12g）は無料。<a href="/sample-roast.html">LINKサンプル焙煎サービス</a>もあります</td></tr>
 <tr><td class="k">次年度の予約</td><td>農園への発注前にご予約を承ります（予約時のご入金は不要）</td></tr>
 </table></div>
 <div class="cta"><h3>タイ産スペシャルティ生豆の価格表・サンプルのご依頼</h3><p>ロースター様向けに、プロセス別の価格表とサンプルをご案内しています。お気軽にご相談ください。</p>
-<div class="btns"><a class="btn fill" href="/#lineup">ラインナップを見る</a><a class="btn" href="/order.html">注文・サンプルのご依頼</a><a class="btn" href="/reserve.html">2027年クロップを予約する</a></div></div>
+<div class="btns"><a class="btn fill" href="/#lineup">ラインナップを見る</a><a class="btn" href="/order.html">サンプルを請求する</a><a class="btn" href="/reserve.html">2027年クロップを予約する</a></div></div>
 </section>
 
 <section id="faq">
